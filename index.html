@@ -2508,15 +2508,15 @@
 
     // Bento Grid Gallery
     const galleryItems = [
-      { file: 'work_1_md-DT05Q56C.jpg', label: 'E-Cell Archive 01', cls: 'bento-card--hero' },
-      { file: 'work_2_md-DJ9TZPw4.jpg', label: 'E-Cell Archive 02', cls: '' },
-      { file: 'work_3_md-AgNFOjw6.jpg', label: 'E-Cell Archive 03', cls: '' },
-      { file: 'work_4_full-D48PtG3O.jpg', label: 'E-Cell Archive 04', cls: 'bento-card--wide bento-card--mobile-wide' },
-      { file: 'work_5_md-DTM-utum.jpg', label: 'E-Cell Archive 05', cls: '' },
-      { file: 'work_6_md-DsmfKfjs.jpg', label: 'E-Cell Archive 06', cls: 'bento-card--wide bento-card--tablet-single' },
-      { file: 'work_7_a_md-CQyh96oU.jpg', label: 'E-Cell Archive 07', cls: 'bento-card--tablet-wide bento-card--mobile-wide' },
-      { file: 'work_8_md-DNZ34xPc.jpg', label: 'E-Cell Archive 08', cls: 'bento-card--wide' },
-      { file: 'work_9_a_md-COQfNM1A.jpg', label: 'E-Cell Archive 09', cls: 'bento-card--wide bento-card--tablet-single' }
+      { file: 'work_1_md-DT05Q56C.jpg', cls: 'bento-card--hero' },
+      { file: 'work_2_md-DJ9TZPw4.jpg', cls: '' },
+      { file: 'work_3_md-AgNFOjw6.jpg', cls: '' },
+      { file: 'work_4_full-D48PtG3O.jpg', cls: 'bento-card--wide bento-card--mobile-wide' },
+      { file: 'work_5_md-DTM-utum.jpg', cls: '' },
+      { file: 'work_6_md-DsmfKfjs.jpg', cls: 'bento-card--wide bento-card--tablet-single' },
+      { file: 'work_7_a_md-CQyh96oU.jpg', cls: 'bento-card--tablet-wide bento-card--mobile-wide' },
+      { file: 'work_8_md-DNZ34xPc.jpg', cls: 'bento-card--wide' },
+      { file: 'work_9_a_md-COQfNM1A.jpg', cls: 'bento-card--wide bento-card--tablet-single' }
     ];
 
     const bentoGrid = document.getElementById('bentoGrid');
@@ -2529,9 +2529,10 @@
     function openLightbox(idx) {
       lightboxIdx = (idx + galleryItems.length) % galleryItems.length;
       const item = galleryItems[lightboxIdx];
+      const num = String(lightboxIdx + 1).padStart(2, '0');
       lightboxImg.src = `assets/${item.file}`;
-      lightboxImg.alt = item.label;
-      lightboxCaption.textContent = item.label;
+      lightboxImg.alt = `Gallery photograph ${num}`;
+      lightboxCaption.textContent = `${num} / ${String(galleryItems.length).padStart(2, '0')}`;
       if (!lightbox.open) lightbox.showModal();
     }
 
@@ -2541,11 +2542,9 @@
       btn.className = `bento-card ${item.cls}`.trim();
       btn.setAttribute('data-sc-tilt', '5');
       const src = `assets/${item.file}`;
-      btn.innerHTML = `
-        <img src="${src}" width="800" height="600" alt="${item.label}" loading="lazy" decoding="async">
-        <div class="bento-card__scrim" aria-hidden="true"></div>
-        <div class="bento-card__label"><span>${item.label}</span><span>↗</span></div>
-      `;
+      const num = String(idx + 1).padStart(2, '0');
+      btn.setAttribute('aria-label', `View gallery photograph ${num}`);
+      btn.innerHTML = `<img src="${src}" width="800" height="600" alt="Gallery photograph ${num}" loading="lazy" decoding="async">`;
       btn.addEventListener('click', () => openLightbox(idx));
       bentoFrag.appendChild(btn);
     });
